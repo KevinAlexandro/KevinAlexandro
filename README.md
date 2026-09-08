@@ -1,13 +1,13 @@
 # Hi, I'm Kevin Gonzalez 👋
 
-Welcome to my GitHub! I'm a passionate computer science engineer who enjoys web crawling, process automation, data engineering, and software development.
+Welcome to my GitHub! I'm a passionate computer science engineer who enjoys AI pipelines, web crawling, process automation and data engineering.
 
 ## About Me
 
 - 🎓 **Major**: Computer Science  
 - 📍 **Location**: Vancouver - Canada
 - 💼 **Current Job/Position**: Big Data Master's student at Simon Fraser University
-- 🌱 **Current Learning**: Data Engineering, Software Engineering
+- 🌱 **Current Learning**: RAG pipelines, Airflow
 - 💬 **Ask me about**: RPA, Python, Data Engineering, Web Scraping, Soccer  
 - ⚡ **Fun Fact**: I play soccer horribly, but I still do it anyway.
 - 🏠 **Originally from**: Quito - Ecuador  
@@ -17,8 +17,8 @@ Welcome to my GitHub! I'm a passionate computer science engineer who enjoys web 
 Here are some of the tools and technologies I love working with:
 
 - **Languages**: Python, Java, C#, Swift, C++, Vba
-- **Databases**: MySQL, PostgreSQL
-- **Cloud**: AWS, Azure, GCP
+- **Databases**: MySQL, PostgreSQL, Qdrant
+- **Cloud**: AWS, Azure, GCP, Aiven
 - **Tools**: GitHub, Git
 - **Other**: Automation Anywhere
 
