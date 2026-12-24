@@ -1,19 +1,46 @@
-name: Update README
+name: Update README Activity
 
 on:
   schedule:
-    - cron: '0 */72 * * *' # Cada 12 horas
+    # Twice per week: Mondays and Thursdays at 12:00 UTC
+    - cron: '0 12 * * 1,4'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-main-updates
+  cancel-in-progress: false
+
 jobs:
-  build:
+  update-activity:
+    name: Refresh Recent Activity in README
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v2
-      
-      - name: GitHub - Activity - Readme
-      # You may pin to the exact commit or the version.
-      # uses: jamesgeorge007/github-activity-readme@df57d5cab9b53277241f93190e176b38dd95eb1a
-        uses: KevinAlexandro/KevinAlexandro@main
-          
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update Recent Activity section
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USERNAME: ${{ github.repository_owner }}
+          MAX_LINES: '5'
+        run: python3 .github/scripts/update_activity.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet README.md; then
+            git add README.md
+            git commit -m "chore: update recent GitHub activity"
+            git push
+          else
+            echo "No activity changes to commit."
+          fi
