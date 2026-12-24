@@ -19,10 +19,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          ref: main
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -40,7 +42,8 @@ jobs:
           if ! git diff --quiet README.md; then
             git add README.md
             git commit -m "chore: update recent GitHub activity"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           else
             echo "No activity changes to commit."
           fi
